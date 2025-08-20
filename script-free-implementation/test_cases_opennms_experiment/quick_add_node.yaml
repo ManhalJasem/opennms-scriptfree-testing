@@ -1,0 +1,7 @@
+testQuickAddNode:
+  - open "http://localhost:8980/opennms"
+  - enter "admin" in "username" 
+  - enter "admin" in "password" 
+  - click "Log In"
+  - ---
+  - click "Quick Add Node"

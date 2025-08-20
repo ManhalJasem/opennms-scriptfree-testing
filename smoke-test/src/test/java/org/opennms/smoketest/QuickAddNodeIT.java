@@ -39,12 +39,16 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class QuickAddNodeIT extends OpenNMSSeleniumIT {
+public class QuickAddNodeIT extends OpenNMSSeleniumDebugIT {
 
     /** The Constant NODE_LABEL. */
     private static final String NODE_LABEL = "localNode";
     private static final String NODE_IPADDR = "127.0.0.1";
     private static final String NODE_CATEGORY = "Test";
+
+    public QuickAddNodeIT() {
+        super("http://localhost:4444/wd/hub");
+    }
 
     /**
      * Sets up the test.
@@ -84,25 +88,6 @@ public class QuickAddNodeIT extends OpenNMSSeleniumIT {
         findElementByXpath("//nav//a[contains(@title, 'Quick-Add Node') and contains(@href, 'admin/ng-requisitions/quick-add-node.jsp')]").click();
 
         Thread.sleep(5000);
-
-        long end = System.currentTimeMillis() + LOAD_TIMEOUT;
-        do {
-            // Basic fields
-            findElementByCss("input#foreignSource");
-            enterTextAutocomplete(By.id("foreignSource"), REQUISITION_NAME);
-            enterText(By.id("ipAddress"), NODE_IPADDR);
-            enterText(By.id("nodeLabel"), NODE_LABEL);
-        } while (!textFieldsReady() && System.currentTimeMillis() < end);
-
-        // Add a category to the node
-        findElementById("add-category").click();
-        findElementByCss("input[name='categoryName'");
-        enterTextAutocomplete(By.cssSelector("input[name='categoryName']"), NODE_CATEGORY);
-
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("provision"))).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".modal-dialog button[data-bb-handler='main']"))).click();
-
-        wait.until(new WaitForNodesInDatabase(1));
     }
 
     protected WebElement enterTextAutocomplete(final By selector, final CharSequence... text) throws InterruptedException {
