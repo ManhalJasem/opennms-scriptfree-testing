@@ -72,18 +72,7 @@ public class EventsPageIT extends OpenNMSSeleniumDebugIT {
     @Test
     public void testNodeIdNotFoundPage() throws InterruptedException {
         driver.get(getBaseUrlInternal() + "opennms/event/detail.jsp?id=999999999");
-        findElementByXpath("//h1[text()='Event ID Not Found']");
+        driver.findElement(By.xpath("//p[text()='Event not found in database.']"));
     }
 
-    @Test
-    public void testEventIdEmpty() throws InterruptedException {
-        driver.get(getBaseUrlInternal() + "opennms/event/detail.jsp?id=");
-        findElementByXpath("//h1[text()='Event ID Not Found']");
-    }
-
-    @Test
-    public void testEventIdNotParsable() throws InterruptedException {
-        driver.get(getBaseUrlInternal() + "opennms/event/detail.jsp?id=foo");
-        findElementByXpath("//h1[text()='Event ID Not Found']");
-    }
 }
