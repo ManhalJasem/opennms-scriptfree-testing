@@ -59,6 +59,7 @@ public class QuickAddNodeIT extends OpenNMSSeleniumDebugIT {
     public void setUp() throws Exception {
         deleteTestRequisition();
         createTestRequisition();
+        provisioningPage();
     }
 
     /**
@@ -85,7 +86,7 @@ public class QuickAddNodeIT extends OpenNMSSeleniumDebugIT {
     @Test
     public void testQuickAddNode() throws Exception {
         adminPage();
-        findElementByXpath("//nav//a[contains(@title, 'Quick-Add Node') and contains(@href, 'admin/ng-requisitions/quick-add-node.jsp')]").click();
+        clickMenuItem("name=nav-admin-top", "Quick-Add Node", "admin/ng-requisitions/quick-add-node.jsp");
 
         Thread.sleep(5000);
     }
