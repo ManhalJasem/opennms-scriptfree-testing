@@ -485,6 +485,12 @@
 
   <repositories>
     <repository>
+      <id>restlet</id>
+      <url>https://maven.restlet.talend.com/</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+    <repository>
       <snapshots><enabled>false</enabled></snapshots>
       <releases><enabled>true</enabled></releases>
       <id>opennms-repo</id>

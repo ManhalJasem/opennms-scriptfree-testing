@@ -35,6 +35,8 @@ import org.opennms.smoketest.selenium.AbstractOpenNMSSeleniumHelper;
 import org.opennms.smoketest.utils.DevDebugUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxProfile;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -68,11 +70,30 @@ public class OpenNMSSeleniumDebugIT extends AbstractOpenNMSSeleniumHelper {
         this.opennmsWebUrl = Objects.requireNonNull(opennmsWebUrl);
         Objects.requireNonNull(webDriverUrl);
         try {
-            driver = new RemoteWebDriver(new URL(webDriverUrl), OpenNMSSeleniumIT.getFirefoxOptions());
+            driver = new RemoteWebDriver(new URL(webDriverUrl), OpenNMSSeleniumDebugIT.getFirefoxOptions());
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
         }
     }
+    
+    public static FirefoxOptions getFirefoxOptions() {
+        final FirefoxOptions options = new FirefoxOptions();
+        options.setProfile(new FirefoxProfile());
+        // Disable browser notifications
+        options.addPreference("dom.webnotifications.enabled", false);
+        // Increase the browser resolution on startup
+        options.addArguments("--width=2048");
+        options.addArguments("--height=1400");
+        // Configure FireFox to download PDFs to disk
+        options.addPreference("browser.download.folderList", 2); // Use for the default download directory the last folder specified for a download
+        options.addPreference("browser.download.dir", "/tmp/firefox-downloads"); // Set the last directory used for saving a file from the "What should (browser) do with this file?" dialog.
+        options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/pdf"); // List of MIME types to save to disk without asking what to use to open the file
+        options.addPreference("pdfjs.disabled", true);  // Disable the built-in PDF viewer
+        // Debug Selenium <-> Firefox
+        //options.setLogLevel(FirefoxDriverLogLevel.TRACE);
+        return options;
+    }
+
 
     @Override
     public WebDriver getDriver() {

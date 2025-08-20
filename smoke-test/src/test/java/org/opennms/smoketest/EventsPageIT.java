@@ -35,7 +35,11 @@ import org.junit.runners.MethodSorters;
 import org.openqa.selenium.By;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class EventsPageIT extends OpenNMSSeleniumIT {
+public class EventsPageIT extends OpenNMSSeleniumDebugIT {
+    
+    public EventsPageIT() {
+        super("http://localhost:4444/wd/hub");
+    }
     @Before
     public void setUp() throws Exception {
         driver.get(getBaseUrlInternal() + "opennms/event/list");

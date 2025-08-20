@@ -4352,6 +4352,14 @@
       <name>OpenNMS Repository</name>
       <url>http://maven.opennms.org/content/groups/opennms.org-release/</url>
     </pluginRepository>
+    <pluginRepository>
+      <id>restlet</id>
+      <url>https://maven.restlet.talend.com/</url>
+    </pluginRepository>
+    <pluginRepository>
+      <id>jaspersoft-third-party</id>
+      <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+    </pluginRepository>
   </pluginRepositories>
   <!--
     This is required to override the effective POM's definition of Maven Central.
