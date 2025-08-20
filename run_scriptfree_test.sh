@@ -11,4 +11,7 @@ export ONMS_RELEASE=$(./.circleci/scripts/pom2version.sh pom.xml)
 sleep 10
 cd script-free-implementation
 pipenv run gen
+pipenv run python3 test_script/opennms_exp/point_runner_to_latest.py
+pipenv run python3 -m test_script.opennms_exp.events_page_runner
+cd ..
 ./target/opennms-"${ONMS_RELEASE}"/bin/opennms stop
